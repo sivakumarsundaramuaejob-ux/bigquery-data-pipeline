@@ -5,6 +5,20 @@ table. The CLI uses Application Default Credentials (ADC), autodetects the table
 schema, and appends rows. An optional Airflow DAG provides hourly CDC processing
 for large order files; see [Hourly order CDC with Airflow](#hourly-order-cdc-with-airflow).
 
+## Try a local stream
+
+From the repository root, run this standalone café demo with Python 3.9 or newer.
+It needs no Docker, cloud credentials or third-party packages.
+
+```sh
+python3 local-stream/producer.py --count 5 | python3 local-stream/consumer.py
+```
+
+The consumer prints five simulated orders and a running total in AED. Omit
+`--count 5` for a continuous stream and press Ctrl+C to stop. Orders stay local.
+See [Local café stream](local-stream/README.md) for recording, replay and
+the optional Kafka setup.
+
 ## Setup
 
 Use Python 3.11 or newer. From Terminal, first change to the repository
