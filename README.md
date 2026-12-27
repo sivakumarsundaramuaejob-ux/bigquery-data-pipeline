@@ -196,9 +196,31 @@ streamlit run dashboard.py
 
 After starting Streamlit, open [http://localhost:8501](http://localhost:8501)
 to view the dashboard. This address is local to your machine; the dashboard is
-not publicly hosted. Catalog schema is synced from the BigQuery target table
-after a successful CDC run. The generic
+not publicly hosted on Streamlit Community Cloud. Catalog schema is synced from
+the BigQuery target table after a successful CDC run. The generic
 `load_to_bigquery.py` CLI does not currently write these CDC metadata records.
+
+#### Dashboard preview
+
+These screenshots show the dashboard layout with local preview metadata. The
+initial database will be empty until the pipeline records or the CDC agent
+adds run data.
+
+**Pipeline runs**
+
+![Pipeline dashboard](./docs/dashboard/pipeline.png)
+
+**Data validation**
+
+![Validation dashboard](./docs/dashboard/validation.png)
+
+**Data lineage**
+
+![Lineage dashboard](./docs/dashboard/lineage.png)
+
+**Data catalog**
+
+![Catalog dashboard](./docs/dashboard/catalog.png)
 
 ### Technology stack
 
